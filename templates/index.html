@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion-Driven Music Recommendations Powered by Advanced Facial Recognition Technology</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #000000 0%, #000000 25%, #000000 50%, #000000 75%, #000000 100%);
+        padding: 20px;
+        animation: backgroundGlow 5s infinite alternate-reverse;
+    }
+
+    @keyframes backgroundGlow {
+        0% {
+        filter: brightness(1);
+        }
+        100% {
+        filter: brightness(1.2);
+        }
+    }
+
+    /* Enhanced Header with Animation and Interactivity */
+.app-header {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 1rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.4);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+/* Hover effect on header */
+.app-header:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* Header Title with a glowing effect */
+.app-header h2 {
+    color: #fff;
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-shadow: 0px 0px 10px rgba(255, 255, 255, 0.6);
+    transition: text-shadow 0.3s ease;
+}
+
+/* Glowing effect on hover for the title */
+.app-header h2:hover {
+    text-shadow: 0px 0px 20px rgba(255, 255, 255, 1);
+}
+
+/* Logo with floating effect */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    animation: logoFloat 3s ease-in-out infinite;
+}
+
+/* 3D Hover effect on logo */
+.logo:hover {
+    transform: rotateY(15deg) scale(1.1);
+    transition: transform 0.3s ease;
+}
+
+/* Animation for floating effect on logo */
+@keyframes logoFloat {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* Main content with smooth scrolling */
+.main-content {
+    margin-top: 100px;
+    margin-bottom: 80px;
+    font-size: 1rem;
+    color: #fff;
+    transition: margin-top 0.3s ease-in-out;
+}
+
+.app-header a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin: 0 15px;
+    transition: color 0.3s ease;
+}
+
+.app-header a:hover {
+    color: #ff61a6;
+    transform: scale(1.1);
+}
+
+/* Hover effect for the navigation links */
+.app-header a:focus,
+.app-header a:hover {
+    color: #ff61a6;
+    transform: translateY(-3px);
+}
+
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            padding: 1rem;
+            text-align: center;
+            color: white;
+        }
+
+        .footer p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .heart {
+            color: #ff4d6d;
+            display: inline-block;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .container {
+            margin-top: 80px;
+            margin-bottom: 80px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        h1 {
+            color: #2d3748;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .description {
+            color: #4a5568;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        select {
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        select:focus {
+            border-color: #667eea;
+        }
+
+        button {
+            background: #d23b04;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.3s ease;
+        }
+
+        button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+         
+            color: #ea66c9;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-header">
+        <div class="logo">
+            <span style="font-size: 1.8rem;"></span>
+                </div>
+        
+    </div>
+    
+
+    <div class="container">
+        <div class="icon" style="font-size: 3rem; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);">😊</div>
+        <h1>Emotion-Driven Music Recommendations Powered by Advanced Facial Recognition Technology</h1>
+        <p class="description">Discover music that resonates with your mood using advanced facial recognition and AI!</p>
+        <form method="POST" action="/">
+            <select name="language" id="language">
+                <option value="English">English</option>
+                <option value="Tamil">Tamil</option>
+                <option value="Spanish">Spanish</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Korean">Korean</option>
+            </select>
+            <button type="submit">Capture Mood</button>
+        </form>
+        
+    </div>
+    
+
+    
+    
+</body>
+
+</html>

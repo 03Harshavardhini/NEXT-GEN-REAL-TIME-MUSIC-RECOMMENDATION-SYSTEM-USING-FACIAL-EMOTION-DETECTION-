@@ -1,0 +1,13 @@
+Flask
+opencv-python
+spotipy
+python-dotenv
+youtube-search-python
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
+tensorflow
+tqdm
+requests
